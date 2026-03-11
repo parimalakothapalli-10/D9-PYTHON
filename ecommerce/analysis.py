@@ -41,7 +41,18 @@ def Cancelled_orders(data):
     print(cancelled_orders)
 
 def product_revenue(data):
-    print('product revenue')
+    print("product_revenue")
+    product_revenue = {}
+    for order in data:
+        if order["status"] =="Delivered":
+             product = order["product"]
+             revenue = order["price"] * order["quantity"]
 
+             if product in product_revenue:
+                product_revenue[product] += revenue
+             else:
+                product_revenue[product] = revenue
+    print("product_revenue")           
+    print(product_revenue)
 
 
